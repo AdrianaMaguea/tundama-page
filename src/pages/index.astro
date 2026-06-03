@@ -1,0 +1,57 @@
+---
+import SEO from '@/components/SEO.astro';
+import Nav from '@/components/layout/Nav';
+import Footer from '@/components/layout/Footer.astro';
+import Hero from '@/components/sections/Hero';
+import CoreCapabilities from '@/components/sections/CoreCapabilities.astro';
+import Services from '@/components/sections/Services.astro';
+import Process from '@/components/sections/Process.astro';
+import CaseStudies from '@/components/sections/CaseStudies.astro';
+import CTA from '@/components/sections/CTA.astro';
+import SmoothScroll from '@/components/SmoothScroll';
+import '@/styles/globals.css';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Preconnect: fontsource serves from local bundle, fonts are self-hosted -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <SEO />
+  </head>
+
+  <body>
+    <SmoothScroll client:load />
+    <Nav client:load />
+    <main id="main-content">
+      <Hero client:load />
+      <CoreCapabilities />
+      <Services />
+      <Process />
+      <CaseStudies />
+      <CTA />
+    </main>
+    <Footer />
+  </body>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          const delay = parseFloat(el.dataset.revealDelay ?? '0') * 1000;
+          setTimeout(() => el.classList.add('revealed'), delay);
+          observer.unobserve(el);
+        });
+      },
+      { threshold: 0.12, rootMargin: '-40px 0px' }
+    );
+
+    document.querySelectorAll('[data-reveal]').forEach((el) => observer.observe(el));
+  </script>
+</html>

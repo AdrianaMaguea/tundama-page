@@ -1,0 +1,62 @@
+---
+const links = [
+  { href: '#capacidades', label: 'Capacidades' },
+  { href: '#servicios',   label: 'Servicios'   },
+  { href: '#proceso',     label: 'Proceso'     },
+  { href: '#casos',       label: 'Casos'       },
+];
+---
+<header class="fixed top-0 inset-x-0 z-50 mix-blend-normal">
+  <div class="mx-auto w-full max-w-7xl px-6 md:px-10 lg:px-16">
+    <nav class="flex items-center justify-between h-16 md:h-20">
+      <a href="/" aria-label="Tundama Labs — inicio">
+        <img
+          src="/logo-blanco.png"
+          alt="Tundama Labs"
+          class="h-8 w-auto nav-logo"
+          width="120"
+          height="32"
+        />
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8">
+        {links.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              class="text-sm font-medium text-ivory/80 hover:text-ivory transition-colors duration-200 tracking-wide"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a
+        href="#contacto"
+        class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-moss text-forest text-sm font-semibold hover:bg-lime transition-colors duration-200"
+      >
+        Hablemos
+      </a>
+
+      <!-- Mobile menu button -->
+      <button
+        class="md:hidden p-2 text-ivory"
+        aria-label="Abrir menú"
+        id="mobile-menu-toggle"
+      >
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<style>
+  header {
+    background: linear-gradient(to bottom, rgba(36,53,13,0.7) 0%, transparent 100%);
+  }
+</style>

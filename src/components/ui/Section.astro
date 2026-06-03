@@ -1,0 +1,14 @@
+---
+interface Props {
+  class?: string;
+  id?: string;
+  dark?: boolean;
+}
+const { class: cls = '', id, dark = false } = Astro.props;
+---
+<section
+  id={id}
+  class={`py-24 md:py-32 lg:py-40 ${dark ? 'bg-forest text-ivory' : 'bg-ivory text-forest'} ${cls}`}
+>
+  <slot />
+</section>
